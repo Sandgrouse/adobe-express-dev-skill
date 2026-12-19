@@ -14,7 +14,7 @@ This repository uses a modular composite skill layout and supports common skill-
 
 Use the collection installer instead of manual copy:
 
-- `npx @sandgrouse/adobe-express-skills@latest install`
+- `npx @edgidesign/adobe-express-skills@latest install`
 
 Optional routing:
 
@@ -102,7 +102,7 @@ npx -y @adobe/express-developer-mcp@latest
 To update the skills in any IDE:
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target <host>
+npx @edgidesign/adobe-express-skills@latest install --target <host>
 ```
 
 If you installed from a local clone instead:

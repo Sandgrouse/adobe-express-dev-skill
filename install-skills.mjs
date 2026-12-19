@@ -61,7 +61,7 @@ function printHelp() {
     "adobe-express-skills installer",
     "",
     "Usage:",
-    "  npx @sandgrouse/adobe-express-skills@latest install [--target <host>] [--destination <path>] [--skills <csv>] [--dry-run]",
+    "  npx @edgidesign/adobe-express-skills@latest install [--target <host>] [--destination <path>] [--skills <csv>] [--dry-run]",
     "  adobe-express-skills install [--target <host>] [--destination <path>] [--skills <csv>] [--dry-run]",
     "  node install-skills.mjs install [--target <host>] [--destination <path>] [--skills <csv>] [--dry-run]",
     "",
@@ -69,11 +69,11 @@ function printHelp() {
     "  copilot | cursor | windsurf | claude | antigravity-global | antigravity-workspace",
     "",
     "Examples:",
-    "  npx @sandgrouse/adobe-express-skills@latest install --target copilot",
+    "  npx @edgidesign/adobe-express-skills@latest install --target copilot",
     "  adobe-express-skills install --target copilot",
     "  node install-skills.mjs install --target copilot",
-    "  npx @sandgrouse/adobe-express-skills@latest install --target antigravity-workspace --workspace /path/to/project",
-    "  npx @sandgrouse/adobe-express-skills@latest install --destination /tmp/skills --skills adobe-express-document-manipulation,large-document-support-add-on-check"
+    "  npx @edgidesign/adobe-express-skills@latest install --target antigravity-workspace --workspace /path/to/project",
+    "  npx @edgidesign/adobe-express-skills@latest install --destination /tmp/skills --skills adobe-express-document-manipulation,large-document-support-add-on-check"
   ];
   console.log(lines.join("\n"));
 }

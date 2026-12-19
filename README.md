@@ -57,7 +57,7 @@ Use these exact folder names when installing a subset of skills via the `--skill
 Install directly from npm using `npx`:
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install [flags]
+npx @edgidesign/adobe-express-skills@latest install [flags]
 ```
 
 #### Local Clone Alternative (Development)
@@ -102,19 +102,19 @@ Select your AI platform below for target-specific copy-paste commands and target
 ##### A. Install ALL Skills to Your Workspace
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target antigravity-workspace --workspace "/Users/YOUR_USERNAME/Documents/my-express-addon"
+npx @edgidesign/adobe-express-skills@latest install --target antigravity-workspace --workspace "/Users/YOUR_USERNAME/Documents/my-express-addon"
 ```
 
 ##### B. Selective Skill Install (e.g. Core & UI/UX only)
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target antigravity-workspace --workspace "/Users/YOUR_USERNAME/Documents/my-express-addon" --skills adobe-express-core,adobe-express-spectrum-ui-ux
+npx @edgidesign/adobe-express-skills@latest install --target antigravity-workspace --workspace "/Users/YOUR_USERNAME/Documents/my-express-addon" --skills adobe-express-core,adobe-express-spectrum-ui-ux
 ```
 
 ##### C. Dry-Run Preview (No files written)
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target antigravity-workspace --workspace "/Users/YOUR_USERNAME/Documents/my-express-addon" --dry-run
+npx @edgidesign/adobe-express-skills@latest install --target antigravity-workspace --workspace "/Users/YOUR_USERNAME/Documents/my-express-addon" --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
@@ -134,19 +134,19 @@ npx @sandgrouse/adobe-express-skills@latest install --target antigravity-workspa
 ##### A. Install ALL Skills Globally
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target antigravity-global
+npx @edgidesign/adobe-express-skills@latest install --target antigravity-global
 ```
 
 ##### B. Selective Skill Install (e.g. Document Manipulation & Large Document Support Checker)
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target antigravity-global --skills adobe-express-document-manipulation,large-document-support-add-on-check
+npx @edgidesign/adobe-express-skills@latest install --target antigravity-global --skills adobe-express-document-manipulation,large-document-support-add-on-check
 ```
 
 ##### C. Dry-Run Preview
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target antigravity-global --dry-run
+npx @edgidesign/adobe-express-skills@latest install --target antigravity-global --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
@@ -166,19 +166,19 @@ npx @sandgrouse/adobe-express-skills@latest install --target antigravity-global 
 ##### A. Install ALL Skills
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target copilot
+npx @edgidesign/adobe-express-skills@latest install --target copilot
 ```
 
 ##### B. Selective Skill Install
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target copilot --skills adobe-express-core,adobe-express-cors-and-backend
+npx @edgidesign/adobe-express-skills@latest install --target copilot --skills adobe-express-core,adobe-express-cors-and-backend
 ```
 
 ##### C. Dry-Run Preview
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target copilot --dry-run
+npx @edgidesign/adobe-express-skills@latest install --target copilot --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
@@ -198,19 +198,19 @@ npx @sandgrouse/adobe-express-skills@latest install --target copilot --dry-run
 ##### A. Install ALL Skills
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target cursor
+npx @edgidesign/adobe-express-skills@latest install --target cursor
 ```
 
 ##### B. Selective Skill Install
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target cursor --skills adobe-express-core,adobe-express-monetization
+npx @edgidesign/adobe-express-skills@latest install --target cursor --skills adobe-express-core,adobe-express-monetization
 ```
 
 ##### C. Dry-Run Preview
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target cursor --dry-run
+npx @edgidesign/adobe-express-skills@latest install --target cursor --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
@@ -230,19 +230,19 @@ npx @sandgrouse/adobe-express-skills@latest install --target cursor --dry-run
 ##### A. Install ALL Skills
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target windsurf
+npx @edgidesign/adobe-express-skills@latest install --target windsurf
 ```
 
 ##### B. Selective Skill Install
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target windsurf --skills adobe-express-core,adobe-express-spectrum-ui-ux
+npx @edgidesign/adobe-express-skills@latest install --target windsurf --skills adobe-express-core,adobe-express-spectrum-ui-ux
 ```
 
 ##### C. Dry-Run Preview
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target windsurf --dry-run
+npx @edgidesign/adobe-express-skills@latest install --target windsurf --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
@@ -262,19 +262,19 @@ npx @sandgrouse/adobe-express-skills@latest install --target windsurf --dry-run
 ##### A. Install ALL Skills
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target claude
+npx @edgidesign/adobe-express-skills@latest install --target claude
 ```
 
 ##### B. Selective Skill Install
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target claude --skills adobe-express-core,adobe-express-document-manipulation,large-document-support-add-on-check
+npx @edgidesign/adobe-express-skills@latest install --target claude --skills adobe-express-core,adobe-express-document-manipulation,large-document-support-add-on-check
 ```
 
 ##### C. Dry-Run Preview
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --target claude --dry-run
+npx @edgidesign/adobe-express-skills@latest install --target claude --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
@@ -293,19 +293,19 @@ npx @sandgrouse/adobe-express-skills@latest install --target claude --dry-run
 ##### A. Install ALL Skills to Custom Path
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --destination "/Users/YOUR_USERNAME/Documents/my-custom-skills-folder"
+npx @edgidesign/adobe-express-skills@latest install --destination "/Users/YOUR_USERNAME/Documents/my-custom-skills-folder"
 ```
 
 ##### B. Selective Skill Install to Custom Path
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --destination "/Users/YOUR_USERNAME/Documents/my-custom-skills-folder" --skills adobe-express-core,adobe-express-spectrum-ui-ux
+npx @edgidesign/adobe-express-skills@latest install --destination "/Users/YOUR_USERNAME/Documents/my-custom-skills-folder" --skills adobe-express-core,adobe-express-spectrum-ui-ux
 ```
 
 ##### C. Custom Path Dry-Run Preview
 
 ```bash
-npx @sandgrouse/adobe-express-skills@latest install --destination "/Users/YOUR_USERNAME/Documents/my-custom-skills-folder" --dry-run
+npx @edgidesign/adobe-express-skills@latest install --destination "/Users/YOUR_USERNAME/Documents/my-custom-skills-folder" --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
