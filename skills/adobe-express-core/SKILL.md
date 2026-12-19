@@ -30,7 +30,7 @@ To enable AI-powered documentation, code completion, and manifest validation, yo
    ```bash
    node skills/adobe-express-core/scripts/setup-mcp-servers.mjs --target <your-ide>
    ```
-   Replace `<your-ide>` with one of: `copilot`, `cursor`, `windsurf`, `continue`, `claude`, `vscode`, `antigravity`, or `all` (for all supported IDEs).
+   Replace `<your-ide>` with one of: `copilot`, `cursor`, `windsurf`, `claude`, `vscode`, or `all` (for all supported IDEs).
 
    - The script will detect your IDE and update the correct MCP config file (e.g., `.copilot/mcp.json`, `.cursor/mcp.json`, etc.) with the official Adobe Express MCP server entry.
 
@@ -151,6 +151,8 @@ Once you understand the architecture, route specific tasks to specialized skills
 |-----------|----------|------|
 | UI components, panel layout, UX patterns | adobe-express-spectrum-ui-ux | Designing interfaces or reviewing UX |
 | Insert shapes, text, images, audio, video | adobe-express-document-manipulation | Creating or modifying document content |
+| Large Document Support audit & stale references | large-document-support-add-on-check | Scanning existing Document Sandbox code for deprecated APIs and stale node references |
+| CORS errors, preflight checks, backend origin policy | adobe-express-cors-and-backend | Diagnosing cross-origin failures or hardening backend APIs |
 | OAuth login, token storage, cloud provider setup | adobe-express-oauth-authentication | Connecting to external services |
 | Subscriptions, checkout flows, entitlements | adobe-express-monetization | Monetizing features or billing |
 | Architecture decisions, manifest, MCP setup | adobe-express-core (this skill) | Planning overall add-on structure |

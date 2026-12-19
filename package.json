@@ -1,12 +1,41 @@
 {
   "name": "@sandgrouse/adobe-express-skills",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Composite Adobe Express skill collection for AI coding assistants",
   "license": "MIT",
+  "author": "Geoffrey Nwachukwu",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sandgrouse/adobe-express-dev-skill.git"
+  },
+  "homepage": "https://github.com/Sandgrouse/adobe-express-dev-skill#readme",
+  "bugs": {
+    "url": "https://github.com/Sandgrouse/adobe-express-dev-skill/issues"
+  },
+  "keywords": [
+    "adobe-express",
+    "adobe-express-add-ons",
+    "agent-skills",
+    "ai-agents",
+    "mcp",
+    "cursor",
+    "copilot",
+    "claude",
+    "windsurf"
+  ],
   "bin": {
     "adobe-express-skills": "install-skills.mjs"
   },
+  "files": [
+    "install-skills.mjs",
+    "skills/",
+    "README.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

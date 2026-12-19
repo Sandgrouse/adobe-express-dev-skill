@@ -14,7 +14,6 @@ const CONFIG_PATHS = {
   copilot: path.join(os.homedir(), ".copilot", "mcp.json"),
   cursor: path.join(os.homedir(), ".cursor", "mcp.json"),
   windsurf: path.join(os.homedir(), ".windsurf", "mcp.json"),
-  continue: path.join(os.homedir(), ".continue", "config.json"),
   claude: path.join(os.homedir(), "Library", "Application Support", "Claude", "claude_desktop_config.json"),
   vscode: path.join(os.homedir(), ".vscode", "mcp.json")
 };
@@ -48,7 +47,7 @@ function printHelp() {
     "  setup-mcp-servers [--target <host>] [--dry-run]",
     "",
     "Targets:",
-    "  copilot | cursor | windsurf | continue | claude | vscode | all",
+    "  copilot | cursor | windsurf | claude | vscode | all",
     "",
     "Examples:",
     "  setup-mcp-servers --target copilot",
@@ -80,11 +79,7 @@ function setupMcp(configPath, target, dryRun) {
 
   // Handle different config formats per IDE
   let mcpServersKey = "mcpServers";
-  if (target === "continue") {
-    mcpServersKey = "mcpServers";
-  } else if (target === "claude") {
-    mcpServersKey = "mcpServers";
-  } else if (target === "vscode") {
+  if (target === "vscode") {
     mcpServersKey = "servers";
   }
 

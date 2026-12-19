@@ -7,7 +7,6 @@ This repository uses a modular composite skill layout and supports common skill-
 - GitHub Copilot (VS Code and compatible setups)
 - Cursor
 - Windsurf
-- Continue
 - Claude Desktop
 - Google Antigravity (global and workspace modes)
 
@@ -22,7 +21,6 @@ Optional routing:
 - `--target copilot`
 - `--target cursor`
 - `--target windsurf`
-- `--target continue`
 - `--target claude`
 - `--target antigravity-global`
 - `--target antigravity-workspace --workspace <path>`
@@ -91,7 +89,7 @@ npx -y @adobe/express-developer-mcp@latest
 
 **General Issues**:
 - Agent Skills spec: https://agentskills.io
-- GitHub Issues: https://github.com/YOUR_USERNAME/adobe-express-dev-skill/issues
+- GitHub Issues: https://github.com/Sandgrouse/adobe-express-dev-skill/issues
 
 **IDE-Specific**:
 - Cursor: https://forum.cursor.sh
@@ -101,11 +99,18 @@ npx -y @adobe/express-developer-mcp@latest
 
 ## Updates
 
-To update the skill in any IDE:
+To update the skills in any IDE:
 
 ```bash
-cd /path/to/adobe-express-dev  # adjust for your IDE
+npx @sandgrouse/adobe-express-skills@latest install --target <host>
+```
+
+If you installed from a local clone instead:
+
+```bash
+cd /path/to/adobe-express-dev-skill
 git pull
+node install-skills.mjs install --target <host>
 ```
 
 Restart your IDE after updating.

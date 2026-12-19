@@ -12,14 +12,14 @@ const SKILL_FOLDERS = [
   "adobe-express-spectrum-ui-ux",
   "adobe-express-document-manipulation",
   "adobe-express-oauth-authentication",
-  "adobe-express-monetization"
+  "adobe-express-monetization",
+  "large-document-support-add-on-check"
 ];
 
 const TARGET_MAP = {
   copilot: path.join(os.homedir(), ".copilot", "skills"),
   cursor: path.join(os.homedir(), ".cursor", "skills"),
   windsurf: path.join(os.homedir(), ".windsurf", "skills"),
-  continue: path.join(os.homedir(), ".continue", "skills"),
   claude: path.join(os.homedir(), "Library", "Application Support", "Claude", "skills"),
   "antigravity-global": path.join(os.homedir(), ".gemini", "antigravity", "global_skills")
 };
@@ -61,17 +61,19 @@ function printHelp() {
     "adobe-express-skills installer",
     "",
     "Usage:",
+    "  npx @sandgrouse/adobe-express-skills@latest install [--target <host>] [--destination <path>] [--skills <csv>] [--dry-run]",
     "  adobe-express-skills install [--target <host>] [--destination <path>] [--skills <csv>] [--dry-run]",
     "  node install-skills.mjs install [--target <host>] [--destination <path>] [--skills <csv>] [--dry-run]",
     "",
     "Targets:",
-    "  copilot | cursor | windsurf | continue | claude | antigravity-global | antigravity-workspace",
+    "  copilot | cursor | windsurf | claude | antigravity-global | antigravity-workspace",
     "",
     "Examples:",
+    "  npx @sandgrouse/adobe-express-skills@latest install --target copilot",
     "  adobe-express-skills install --target copilot",
     "  node install-skills.mjs install --target copilot",
-    "  adobe-express-skills install --target antigravity-workspace --workspace /path/to/project",
-    "  adobe-express-skills install --destination /tmp/skills --skills adobe-express-core,adobe-express-monetization"
+    "  npx @sandgrouse/adobe-express-skills@latest install --target antigravity-workspace --workspace /path/to/project",
+    "  npx @sandgrouse/adobe-express-skills@latest install --destination /tmp/skills --skills adobe-express-document-manipulation,large-document-support-add-on-check"
   ];
   console.log(lines.join("\n"));
 }

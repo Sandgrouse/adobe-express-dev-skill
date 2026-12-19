@@ -23,9 +23,7 @@ Jump directly to installation examples and platform setups:
   - <img src="assets/logos/antigravity.png" width="16" height="16" /> [Antigravity (Global)](#antigravity-global)
   - <img src="assets/logos/windsurf.jpeg" width="16" height="16" /> [Windsurf](#windsurf)
   - 📁 [Custom Directory](#custom-destination)
-  - ⚠️ [Continue (Deprecated)](#continue)
 - [MCP Servers Integration](#mcp-servers-integration)
-- 📋 [TODOs & Roadmap](#todos-and-roadmap)
 - [Development & Adding New Skills](#development--adding-new-skills)
 
 ---
@@ -41,9 +39,10 @@ Use these exact folder names when installing a subset of skills via the `--skill
 | `adobe-express-core` | Runtime architecture (iframe vs sandbox), MCP setup, project initialization, and manifest config. |
 | `adobe-express-cors-and-backend` | CORS error diagnosis, preflight checks, backend origin policies, and network call scoping. |
 | `adobe-express-spectrum-ui-ux` | Spectrum UI/UX component selection (SWC, React Spectrum), theme setup, and layout design. |
-| `adobe-express-document-manipulation` | Express Document SDK operations, shape/text/media insertion, and sandbox command execution. |
+| `adobe-express-document-manipulation` | Express Document SDK operations, shape/text/media insertion, sandbox command execution, and Large Document Support-safe patterns (`visitPages()`, `keepContentActiveDuringAsync()`). |
 | `adobe-express-oauth-authentication` | OAuth 2.0 flows, token storage, credential management, and cloud service integration. |
 | `adobe-express-monetization` | Subscription tier design, checkout integration, webhook verification, and entitlement checks. |
+| `large-document-support-add-on-check` | Official Adobe Large Document Support checker skill (v2.0.0) for scanning Document Sandbox code for deprecated APIs and stale node-reference patterns. Bundled verbatim from [AdobeDocs/express-add-ons-docs](https://github.com/AdobeDocs/express-add-ons-docs). |
 
 [⬆ Back to Quick Navigation](#quick-navigation)
 
@@ -55,19 +54,25 @@ Use these exact folder names when installing a subset of skills via the `--skill
 
 ### Command Syntax
 
-Until the package is published to npm, run commands using the local script from the repository root:
+Install directly from npm using `npx`:
+
+```bash
+npx @sandgrouse/adobe-express-skills@latest install [flags]
+```
+
+#### Local Clone Alternative (Development)
+
+If you cloned this repository locally or are contributing to the skills, run the installer script from the repository root:
 
 ```bash
 node install-skills.mjs install [flags]
 ```
 
-*(Once published to npm, you will also be able to run `npx @sandgrouse/adobe-express-skills@latest install [flags]`)*
-
 ### Available Installer Flags
 
 | Flag | Argument | Description | Example |
 | :--- | :--- | :--- | :--- |
-| `--target` | `<host>` | Host environment (`antigravity-workspace`, `antigravity-global`, `copilot`, `cursor`, `windsurf`, `claude`, `continue`) | `--target antigravity-workspace` |
+| `--target` | `<host>` | Host environment (`antigravity-workspace`, `antigravity-global`, `copilot`, `cursor`, `windsurf`, `claude`) | `--target antigravity-workspace` |
 | `--workspace` | `<path>` | **Required** when using `--target antigravity-workspace`. Base path to project. | `--workspace "/Users/YOUR_USERNAME/Documents/my-express-addon"` |
 | `--destination` | `<path>` | Absolute destination path (bypasses `--target` mapping). | `--destination "/Users/YOUR_USERNAME/Documents/custom-skills"` |
 | `--skills` | `<csv>` | Comma-separated list of specific skills to install. | `--skills adobe-express-core,adobe-express-spectrum-ui-ux` |
@@ -97,21 +102,19 @@ Select your AI platform below for target-specific copy-paste commands and target
 ##### A. Install ALL Skills to Your Workspace
 
 ```bash
-node install-skills.mjs install --target antigravity-workspace --workspace "/Users/YOUR_USERNAME/Documents/my-express-addon"
+npx @sandgrouse/adobe-express-skills@latest install --target antigravity-workspace --workspace "/Users/YOUR_USERNAME/Documents/my-express-addon"
 ```
-
-*(npm version once published: `npx @sandgrouse/adobe-express-skills@latest install --target antigravity-workspace --workspace "/Users/YOUR_USERNAME/Documents/my-express-addon"`)*
 
 ##### B. Selective Skill Install (e.g. Core & UI/UX only)
 
 ```bash
-node install-skills.mjs install --target antigravity-workspace --workspace "/Users/YOUR_USERNAME/Documents/my-express-addon" --skills adobe-express-core,adobe-express-spectrum-ui-ux
+npx @sandgrouse/adobe-express-skills@latest install --target antigravity-workspace --workspace "/Users/YOUR_USERNAME/Documents/my-express-addon" --skills adobe-express-core,adobe-express-spectrum-ui-ux
 ```
 
 ##### C. Dry-Run Preview (No files written)
 
 ```bash
-node install-skills.mjs install --target antigravity-workspace --workspace "/Users/YOUR_USERNAME/Documents/my-express-addon" --dry-run
+npx @sandgrouse/adobe-express-skills@latest install --target antigravity-workspace --workspace "/Users/YOUR_USERNAME/Documents/my-express-addon" --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
@@ -131,19 +134,19 @@ node install-skills.mjs install --target antigravity-workspace --workspace "/Use
 ##### A. Install ALL Skills Globally
 
 ```bash
-node install-skills.mjs install --target antigravity-global
+npx @sandgrouse/adobe-express-skills@latest install --target antigravity-global
 ```
 
-##### B. Selective Skill Install (e.g. Document Manipulation & OAuth)
+##### B. Selective Skill Install (e.g. Document Manipulation & Large Document Support Checker)
 
 ```bash
-node install-skills.mjs install --target antigravity-global --skills adobe-express-document-manipulation,adobe-express-oauth-authentication
+npx @sandgrouse/adobe-express-skills@latest install --target antigravity-global --skills adobe-express-document-manipulation,large-document-support-add-on-check
 ```
 
 ##### C. Dry-Run Preview
 
 ```bash
-node install-skills.mjs install --target antigravity-global --dry-run
+npx @sandgrouse/adobe-express-skills@latest install --target antigravity-global --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
@@ -163,19 +166,19 @@ node install-skills.mjs install --target antigravity-global --dry-run
 ##### A. Install ALL Skills
 
 ```bash
-node install-skills.mjs install --target copilot
+npx @sandgrouse/adobe-express-skills@latest install --target copilot
 ```
 
 ##### B. Selective Skill Install
 
 ```bash
-node install-skills.mjs install --target copilot --skills adobe-express-core,adobe-express-cors-and-backend
+npx @sandgrouse/adobe-express-skills@latest install --target copilot --skills adobe-express-core,adobe-express-cors-and-backend
 ```
 
 ##### C. Dry-Run Preview
 
 ```bash
-node install-skills.mjs install --target copilot --dry-run
+npx @sandgrouse/adobe-express-skills@latest install --target copilot --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
@@ -195,19 +198,19 @@ node install-skills.mjs install --target copilot --dry-run
 ##### A. Install ALL Skills
 
 ```bash
-node install-skills.mjs install --target cursor
+npx @sandgrouse/adobe-express-skills@latest install --target cursor
 ```
 
 ##### B. Selective Skill Install
 
 ```bash
-node install-skills.mjs install --target cursor --skills adobe-express-core,adobe-express-monetization
+npx @sandgrouse/adobe-express-skills@latest install --target cursor --skills adobe-express-core,adobe-express-monetization
 ```
 
 ##### C. Dry-Run Preview
 
 ```bash
-node install-skills.mjs install --target cursor --dry-run
+npx @sandgrouse/adobe-express-skills@latest install --target cursor --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
@@ -227,19 +230,19 @@ node install-skills.mjs install --target cursor --dry-run
 ##### A. Install ALL Skills
 
 ```bash
-node install-skills.mjs install --target windsurf
+npx @sandgrouse/adobe-express-skills@latest install --target windsurf
 ```
 
 ##### B. Selective Skill Install
 
 ```bash
-node install-skills.mjs install --target windsurf --skills adobe-express-core,adobe-express-spectrum-ui-ux
+npx @sandgrouse/adobe-express-skills@latest install --target windsurf --skills adobe-express-core,adobe-express-spectrum-ui-ux
 ```
 
 ##### C. Dry-Run Preview
 
 ```bash
-node install-skills.mjs install --target windsurf --dry-run
+npx @sandgrouse/adobe-express-skills@latest install --target windsurf --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
@@ -259,19 +262,19 @@ node install-skills.mjs install --target windsurf --dry-run
 ##### A. Install ALL Skills
 
 ```bash
-node install-skills.mjs install --target claude
+npx @sandgrouse/adobe-express-skills@latest install --target claude
 ```
 
 ##### B. Selective Skill Install
 
 ```bash
-node install-skills.mjs install --target claude --skills adobe-express-core,adobe-express-document-manipulation
+npx @sandgrouse/adobe-express-skills@latest install --target claude --skills adobe-express-core,adobe-express-document-manipulation,large-document-support-add-on-check
 ```
 
 ##### C. Dry-Run Preview
 
 ```bash
-node install-skills.mjs install --target claude --dry-run
+npx @sandgrouse/adobe-express-skills@latest install --target claude --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
@@ -290,54 +293,19 @@ node install-skills.mjs install --target claude --dry-run
 ##### A. Install ALL Skills to Custom Path
 
 ```bash
-node install-skills.mjs install --destination "/Users/YOUR_USERNAME/Documents/my-custom-skills-folder"
+npx @sandgrouse/adobe-express-skills@latest install --destination "/Users/YOUR_USERNAME/Documents/my-custom-skills-folder"
 ```
 
 ##### B. Selective Skill Install to Custom Path
 
 ```bash
-node install-skills.mjs install --destination "/Users/YOUR_USERNAME/Documents/my-custom-skills-folder" --skills adobe-express-core,adobe-express-spectrum-ui-ux
+npx @sandgrouse/adobe-express-skills@latest install --destination "/Users/YOUR_USERNAME/Documents/my-custom-skills-folder" --skills adobe-express-core,adobe-express-spectrum-ui-ux
 ```
 
 ##### C. Custom Path Dry-Run Preview
 
 ```bash
-node install-skills.mjs install --destination "/Users/YOUR_USERNAME/Documents/my-custom-skills-folder" --dry-run
-```
-
-[⬆ Back to Quick Navigation](#quick-navigation)
-
----
-
-<a id="continue"></a>
-
-### 8. <img src="assets/logos/continue.svg" width="22" height="22" /> Continue.dev *(Deprecated)*
-
-> [!WARNING]
-> **Deprecation Notice:** Continue.dev support is deprecated and scheduled for removal from `install-skills.mjs` in a future release.
-
-- **Target Identifier:** `continue`
-- **Destination Path:** `~/.continue/skills/`
-- **Description:** Installs skills into Continue.dev skill storage.
-
-#### Copy-Paste Examples
-
-##### A. Install ALL Skills
-
-```bash
-node install-skills.mjs install --target continue
-```
-
-##### B. Selective Skill Install
-
-```bash
-node install-skills.mjs install --target continue --skills adobe-express-core,adobe-express-oauth-authentication
-```
-
-##### C. Dry-Run Preview
-
-```bash
-node install-skills.mjs install --target continue --dry-run
+npx @sandgrouse/adobe-express-skills@latest install --destination "/Users/YOUR_USERNAME/Documents/my-custom-skills-folder" --dry-run
 ```
 
 [⬆ Back to Quick Navigation](#quick-navigation)
@@ -355,17 +323,6 @@ Skills complement MCP servers for full IDE capabilities. Use both servers:
 2. **Community Spectrum MCP Server:** Component schemas, Spectrum Web Components guidelines, and UI patterns.
 
 Detailed MCP setup guide: [skills/adobe-express-core/references/mcp-setup-and-install.md](skills/adobe-express-core/references/mcp-setup-and-install.md)
-
-[⬆ Back to Quick Navigation](#quick-navigation)
-
----
-
-<a id="todos-and-roadmap"></a>
-
-## 📋 TODOs & Roadmap
-
-- [ ] **Deprecate Continue.dev Target:** Remove `continue` target mapping (`~/.continue/skills`) and CLI flags from `install-skills.mjs`.
-- [ ] **Clean Up References:** Remove Continue.dev setup documentation and references across all modular skill documentation once deprecated.
 
 [⬆ Back to Quick Navigation](#quick-navigation)
 
@@ -390,9 +347,15 @@ To add a new skill to this collection:
 ## Related Resources
 
 - [Adobe Express Add-ons Developer Docs](https://developer.adobe.com/express/add-ons/)
+- [Large Document Support Concepts](https://developer.adobe.com/express/add-ons/docs/guides/learn/platform-concepts/large-document-support)
+- [Support Large Documents How-To](https://developer.adobe.com/express/add-ons/docs/guides/learn/how-to/large-document-support)
 - [Official Adobe Express Add-on Samples Repository](https://github.com/AdobeDocs/express-add-on-samples)
 - [Spectrum Web Components Documentation](https://opensource.adobe.com/spectrum-web-components/)
 - [Adobe Express Developer MCP Server](https://www.npmjs.com/package/@adobe/express-developer-mcp)
+
+### Upstream Attribution
+
+The `large-document-support-add-on-check` skill (v2.0.0) is authored by Adobe and bundled verbatim from [AdobeDocs/express-add-ons-docs](https://github.com/AdobeDocs/express-add-ons-docs).
 
 ---
 

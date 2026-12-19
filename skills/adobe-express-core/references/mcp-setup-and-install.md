@@ -75,7 +75,7 @@ node skills/adobe-express-core/scripts/setup-mcp-servers.mjs --target cursor
 node skills/adobe-express-core/scripts/setup-mcp-servers.mjs --target all
 ```
 
-Supported script targets: `copilot`, `cursor`, `windsurf`, `continue`, `claude`, `vscode`, `antigravity`, `all`
+Supported script targets: `copilot`, `cursor`, `windsurf`, `claude`, `vscode`, `all`
 
 ### Step 3: Restart Your IDE
 
@@ -100,7 +100,7 @@ This MCP server provides:
 ### Prerequisites
 
 - Node.js 18+
-- MCP-compatible IDE: Cursor, Claude Desktop, VS Code, Windsurf, Continue, or GitHub Copilot
+- MCP-compatible IDE: Cursor, Claude Desktop, VS Code, Windsurf, or GitHub Copilot
 - Internet connection (to download MCP via npx)
 
 ## Usage: Effective MCP Queries
@@ -163,7 +163,7 @@ No separate installation is needed—the official MCP covers UI components.
 ```
 node skills/adobe-express-core/scripts/setup-mcp-servers.mjs [--target <host>] [--dry-run]
 
-Targets: copilot | cursor | windsurf | continue | claude | vscode | all
+Targets: copilot | cursor | windsurf | claude | vscode | all
 
 Examples:
   node skills/adobe-express-core/scripts/setup-mcp-servers.mjs --target cursor
